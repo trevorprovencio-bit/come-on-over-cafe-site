@@ -32,7 +32,7 @@
 
   // Keep every moving piece inside its own band of colour.
   var css = document.createElement('style');
-  css.textContent = 'section{overflow:clip}';
+  css.textContent = 'section[style*="background"]{overflow:clip}';
   document.head.appendChild(css);
 
   // Cards that sit on a tilt (the "On the press" ticket and the stamp card) float faster.
@@ -42,7 +42,10 @@
   });
 
   // Section headlines lag slightly behind the page.
-  document.querySelectorAll('h2.d').forEach(function (el) { add(el, 0.04); });
+  document.querySelectorAll('h2.d').forEach(function (el) {
+    // Only the big section headlines; small headings sit tight against a rule line.
+    if (parseFloat(getComputedStyle(el).fontSize) >= 40) add(el, 0.04);
+  });
 
   // The wave band drifts sideways.
   var waves = Array.prototype.filter.call(document.querySelectorAll('div[aria-hidden="true"]'), function (el) {
